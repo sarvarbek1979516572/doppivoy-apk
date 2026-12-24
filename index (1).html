@@ -1,0 +1,748 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Doppivoydan savollar</title>
+<meta name="claude:search" content="O‘zbekcha savol-javob (viktorina) mobil o‘yini, boshlovchisi do‘ppili robot Doppivoy. Botlarga qarshi bellashuv va Survival rejimi, 8 kategoriya, reyting va profil.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap">
+<style>
+/* Tartib: bitta ustunli telefon ilovasi; Doppivoy tepada gapiradi, javoblar pastda */
+:root{color-scheme:dark;--bg:#150f3a;--bg2:#1e2a5a;--card:#2a2568;--card2:#353088;--line:#4b47a8;--ink:#0b132b;--fg:#f2f0ff;--mute:#b4b0e8;--cyan:#4cf5e3;--orange:#ff9f1c;--ok:#22c77a;--bad:#ff4d6d;--white:#e9eefc;
+--disp:"Baloo 2",system-ui,sans-serif;--body:Nunito,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:radial-gradient(120% 70% at 50% 0%,#3b2a8c,var(--bg2) 45%,var(--bg) 100%) var(--bg);color:var(--fg);font:600 15px/1.4 var(--body);overflow-x:hidden}
+#app{height:100%;overflow-y:auto;max-width:460px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px}
+.screen{display:flex;flex-direction:column;gap:12px;min-height:100%;animation:in .32s ease-out}
+@keyframes in{from{transform:translateX(28px);opacity:.3}to{transform:none;opacity:1}}
+h1,h2{font-family:var(--disp);font-weight:800;line-height:1.05;text-wrap:balance}
+h1{font-size:38px;text-align:center;text-shadow:0 4px 0 var(--ink)}h1 span{color:var(--cyan)}
+h2{font-size:25px}
+button{font:800 16px var(--body);color:var(--fg);border:2px solid var(--ink);border-radius:16px;background:var(--card2);box-shadow:0 5px 0 var(--ink);padding:12px 14px;cursor:pointer;transition:transform .1s,box-shadow .1s,background .2s}
+button:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+button:disabled{cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.primary{background:linear-gradient(180deg,#ffbb45,var(--orange));color:var(--ink);font:800 21px var(--disp);padding:13px}
+.survive{background:linear-gradient(135deg,#ff5d8f,#8b3dff);font:800 20px var(--disp)}
+.sel{background:var(--cyan)!important;color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid3 button{min-width:0;padding:10px 4px;font-size:14px}
+.top{display:flex;align-items:center;gap:12px}
+.top button{padding:6px 14px;font-size:20px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px}
+.mute{color:var(--mute)}
+.hero{display:flex;justify-content:center;position:relative}
+.dv{position:relative;flex:none;width:92px;aspect-ratio:1}
+.dv img{width:100%;height:100%;border-radius:28%;border:3px solid var(--cyan);box-shadow:0 8px 24px #0008;display:block}
+.dv.big{width:min(190px,52%)}
+.dv i{position:absolute;right:-8px;top:-10px;font-style:normal;font-size:28px;pointer-events:none}
+.dv.idle .f{animation:float 3s ease-in-out infinite}
+.dv.happy .f{animation:hop .6s ease-in-out 2}.dv.laugh .f{animation:shake .35s ease-in-out 4}.dv.wow .f{animation:wow .7s}.dv.think .f{animation:think 2.4s ease-in-out infinite}
+.dv i:not(:empty){animation:pop .4s}
+@keyframes float{50%{transform:translateY(-6px)}}
+@keyframes hop{40%{transform:translateY(-14px) rotate(4deg)}}
+@keyframes shake{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+@keyframes wow{45%{transform:scale(1.18)}}
+@keyframes think{50%{transform:rotate(-8deg)}}
+@keyframes pop{from{transform:scale(0)}70%{transform:scale(1.35)}}
+.say{display:flex;align-items:center;gap:14px}
+.bubble{position:relative;flex:1;min-width:0;background:var(--white);color:var(--ink);border-radius:18px;padding:10px 14px;font-weight:800;min-height:52px;display:flex;align-items:center}
+.bubble::before{content:"";position:absolute;left:-9px;top:50%;margin-top:-9px;border:9px solid transparent;border-left:0;border-right-color:var(--white)}
+.timer{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:var(--ink);border-radius:9px;overflow:hidden}
+.bar b{display:block;height:100%;background:var(--cyan);transform-origin:left}
+.bar.low b{background:var(--bad)}
+.num{font:800 22px var(--disp);width:32px;text-align:right;font-variant-numeric:tabular-nums}
+.q{font:800 21px/1.25 var(--disp);text-align:center;background:linear-gradient(160deg,var(--card2),var(--card));min-height:100px;display:grid;place-content:center;gap:4px}
+.q small{font:800 12px var(--body);color:var(--mute)}
+.ans{display:grid;gap:11px}
+.ans button{display:flex;gap:10px;align-items:center;text-align:left;background:var(--card);min-width:0}
+.ans button span{flex:none;width:28px;height:28px;border-radius:9px;background:var(--ink);display:grid;place-content:center;font-size:13px;color:var(--fg)}
+.ans .right{background:var(--ok);color:var(--ink);animation:wow .5s}
+.ans .wrong{background:var(--bad);color:var(--ink);animation:shake .2s 3}
+.players{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.pl{background:var(--ink);border-radius:12px;padding:6px 2px;text-align:center;font-size:12px;min-width:0;overflow:hidden;border:2px solid transparent}
+.pl div{font-size:20px}.pl p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pl b{font:800 15px var(--disp);color:var(--cyan)}
+.pl.ok{border-color:var(--ok)}.pl.no{border-color:var(--bad)}.pl.done{border-color:var(--orange)}
+.after{display:grid;gap:10px;background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:12px;animation:up .3s}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stats div{background:var(--card);border-radius:14px;padding:10px;text-align:center;font-size:13px;color:var(--mute)}
+.stats b{display:block;font:800 26px var(--disp);color:var(--fg)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+input[type=text]{width:100%;font:800 17px var(--body);background:var(--ink);color:var(--fg);border:2px solid var(--line);border-radius:14px;padding:12px}
+.avs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.avs button{font-size:22px;padding:6px 0;min-width:0}
+.modal{position:fixed;inset:0;background:#0b132bd9;display:grid;place-items:center;padding:24px;z-index:20}
+.modal .card{display:grid;gap:14px;text-align:center;max-width:340px;animation:up .25s}
+.confetti{position:fixed;top:-20px;width:9px;height:15px;pointer-events:none;animation:fall 2.4s linear forwards;z-index:15}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+
+.dv .f{display:block;position:relative}
+.dv .f b{position:absolute;top:46.5%;width:11.6%;height:15%;border-radius:50%;background:#0b132b;transform:scaleY(0);transform-origin:top;animation:blink 4.2s infinite}
+.dv .f b:nth-of-type(1){left:33.7%}.dv .f b:nth-of-type(2){left:54.8%}
+.dv .f s{position:absolute;left:45%;top:64%;width:10%;height:6%;border-radius:50%;background:var(--cyan);opacity:0}
+.dv.talk .f s{animation:mouth .28s ease-in-out 5}
+@keyframes blink{0%,92%,100%{transform:scaleY(0)}95%,96%{transform:scaleY(1)}}
+@keyframes mouth{0%,100%{opacity:0}50%{opacity:1}}
+.dv.worry .f{animation:worry 1.4s ease-in-out infinite}
+.dv.party .f{animation:party 1.2s ease-in-out infinite}
+@keyframes worry{25%{transform:translateX(-3px) rotate(-3deg)}75%{transform:translateX(3px) rotate(3deg)}}
+@keyframes party{30%{transform:translateY(-12px) rotate(-6deg)}70%{transform:translateY(-6px) rotate(6deg)}}
+.bar b{transition:background .4s}.bar.mid b{background:var(--orange)}.bar.low b{background:var(--bad)}
+.timer.last .bar{animation:glow 1s ease-in-out infinite}.timer.last .num{color:var(--bad);animation:beat 1s ease-in-out infinite}
+.timer.shk .num{animation:shake .3s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 14px var(--bad)}}@keyframes beat{50%{transform:scale(1.25)}}
+.combo{justify-self:center;align-self:center;font:800 13px var(--disp);background:var(--orange);color:var(--ink);border-radius:9px;padding:2px 8px;white-space:nowrap}
+.flash,.pop,.spark{position:fixed;pointer-events:none;z-index:14}
+.flash{inset:0;box-shadow:inset 0 0 90px 24px var(--c);animation:fade .7s forwards}
+.pop{left:0;right:0;top:36%;text-align:center;font:800 40px var(--disp);color:var(--orange);text-shadow:0 4px 0 var(--ink),0 0 24px #000;animation:banner 1.3s forwards}
+.spark{width:9px;height:9px;border-radius:50%;animation:spark .7s ease-out forwards}
+@keyframes fade{to{opacity:0}}
+@keyframes banner{0%{opacity:0;transform:scale(.5)}20%{opacity:1;transform:scale(1.1)}75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-30px)}}
+@keyframes spark{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+.xp{height:12px;background:var(--ink);border-radius:9px;overflow:hidden;margin-top:6px}.xp b{display:block;height:100%;background:var(--cyan);animation:grow .7s ease-out}
+@keyframes grow{from{width:0}}
+.toast{position:fixed;left:16px;right:16px;max-width:428px;margin:auto;top:calc(10px + env(safe-area-inset-top,0px));z-index:30;background:var(--orange);color:var(--ink);border-radius:16px;padding:12px;font-weight:800;text-align:center;animation:up .3s,fade .4s 2.4s forwards;pointer-events:none}
+.helps button{font-size:13px;padding:8px 4px}.helps button:disabled,.ans .gone{opacity:.25}
+textarea{width:100%;height:90px;background:var(--ink);color:var(--fg);border:2px solid var(--line);border-radius:14px;padding:10px}
+input[type=range]{width:100%;accent-color:var(--cyan);height:32px}
+.tg{display:flex;align-items:center;gap:12px;min-width:0;padding:11px 14px;border:2px solid #7fd3ff;border-radius:18px;background:linear-gradient(135deg,#2aabee,#1b7fc4);color:#fff;text-decoration:none;box-shadow:0 4px 0 var(--ink);position:relative;overflow:hidden;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.tg svg{flex:none;width:42px;height:42px;animation:tgfly 2.8s ease-in-out infinite}
+.tg b{display:block;font:800 20px var(--disp)}.tg small{display:block;font:800 13px var(--body)}
+.tg::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45px;background:#fff5;transform:translateX(-80px) skewX(-20deg);animation:tgshine 3.5s ease-in-out infinite;pointer-events:none}
+.tg:active{transform:translateY(4px);box-shadow:0 0 0 var(--ink)}
+.tg:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+@keyframes tgfly{50%{transform:translateY(-3px) rotate(-8deg)}}
+@keyframes tgshine{0%,55%{transform:translateX(-80px) skewX(-20deg)}100%{transform:translateX(520px) skewX(-20deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.confetti,.spark{display:none}}
+</style>
+<div id="app"></div>
+<script>
+/* Har bir qator: [daraja, savol, TO‘G‘RI javob, xato1, xato2, xato3, izoh] */
+const CATS = {
+umumiy:{n:"Umumiy bilimlar",i:"💡",q:[
+[1,"Bir yilda necha oy bor?","12","10","11","13","Grigoriy taqvimida yil 12 oydan iborat."],
+[1,"Kamalakda nechta asosiy rang sanaladi?","7","5","6","9","Qizil, zarg‘aldoq, sariq, yashil, havorang, ko‘k va binafsha."],
+[1,"Uchburchakning nechta burchagi bor?","3","4","2","5","Nomidan ham ko‘rinib turibdi: uch burchak."],
+[1,"Bir soatda necha daqiqa bor?","60","100","30","90","Vaqt o‘lchovi qadimgi Bobilning 60 lik sanoq tizimiga borib taqaladi."],
+[1,"Qaysi biri musiqa asbobi?","Rubob","Do‘ppi","Lagan","Ketmon","Rubob Sharq xalqlarining torli cholg‘usi."],
+[2,"Shaxmat taxtasida nechta katak bor?","64","48","81","100","Taxta 8×8 katakdan iborat."],
+[2,"Odam tanasidagi eng katta a’zo qaysi?","Teri","Jigar","Miya","O‘pka","Teri yuzasi va massasi bo‘yicha eng katta a’zo."],
+[2,"Rim raqamida «L» qaysi sonni bildiradi?","50","100","500","10","I=1, V=5, X=10, L=50, C=100."],
+[2,"Suvning kimyoviy formulasi qanday?","H₂O","CO₂","O₂","NaCl","Ikki atom vodorod va bir atom kislorod."],
+[2,"«Xamsa» nechta dostondan iborat?","5","3","7","4","«Xamsa» arabcha «besh» so‘zidan olingan."],
+[3,"Katta yoshli odamda odatda nechta suyak bo‘ladi?","206","186","226","300","Chaqaloqda suyaklar ko‘proq, keyin ayrimlari qo‘shilib ketadi."],
+[3,"Oltinning kimyoviy belgisi qaysi?","Au","Ag","Fe","Al","Lotincha «aurum» so‘zidan."],
+[3,"Eng kichik tub son qaysi?","2","1","3","0","2 yagona juft tub son. 1 tub son hisoblanmaydi."],
+[3,"Olmos qaysi elementdan tashkil topgan?","Uglerod","Kremniy","Azot","Temir","Grafit ham ugleroddan, faqat atomlari boshqacha joylashgan."],
+[3,"Kabisa yilida necha kun bor?","366","365","364","367","Fevralga 29-kun qo‘shiladi."]]},
+tarix:{n:"Tarix",i:"🏛️",q:[
+[1,"Amir Temur qaysi shaharni poytaxt qilgan?","Samarqand","Buxoro","Xiva","Toshkent","Temur davrida Samarqand yirik markazga aylandi."],
+[1,"O‘zbekiston mustaqilligi qaysi yili e’lon qilingan?","1991","1989","1993","1995","1991-yil 31-avgustda e’lon qilingan, 1-sentabr bayram qilinadi."],
+[1,"Mashhur piramidalar bilan tanilgan qadimgi davlat?","Misr","Yunoniston","Xitoy","Rim","Giza piramidalari 4500 yildan oshiq yoshga ega."],
+[1,"«Boburnoma» muallifi kim?","Bobur","Navoiy","Ulug‘bek","Beruniy","Bobur o‘z hayoti va ko‘rgan yurtlarini yozib qoldirgan."],
+[1,"Buyuk devor qaysi mamlakatda?","Xitoy","Hindiston","Yaponiya","Eron","Uning turli qismlari asrlar davomida qurilgan."],
+[2,"Ulug‘bek rasadxonasi qaysi shaharda?","Samarqand","Buxoro","Shahrisabz","Termiz","U 1420-yillarda qurilgan."],
+[2,"Amir Temur qaysi yili tug‘ilgan?","1336","1405","1370","1441","1336-yil 9-aprelda Shahrisabz yaqinida tug‘ilgan."],
+[2,"Kolumb Amerikaga ilk bor qaysi yili yetib bordi?","1492","1519","1453","1607","U Hindistonga yo‘l izlab suzib ketgan edi."],
+[2,"Alisher Navoiy qaysi shaharda tug‘ilgan?","Hirot","Samarqand","Balx","Marv","1441-yilda Hirotda tug‘ilgan."],
+[2,"Ikkinchi jahon urushi qaysi yili tugagan?","1945","1943","1947","1939","1945-yil sentabrda Yaponiya taslim bo‘lishi bilan yakunlandi."],
+[3,"«Algoritm» so‘zi qaysi olim nomidan kelib chiqqan?","Al-Xorazmiy","Al-Farg‘oniy","Ibn Sino","Forobiy","Uning nomi lotinchada «Algoritmi» bo‘lgan."],
+[3,"Konstantinopol qaysi yili Usmonlilar qo‘liga o‘tdi?","1453","1492","1389","1517","Bu Vizantiya imperiyasining oxiri bo‘ldi."],
+[3,"«Tib qonunlari» asarini kim yozgan?","Ibn Sino","Beruniy","Al-Buxoriy","Ulug‘bek","Asar Yevropada asrlar davomida darslik bo‘lgan."],
+[3,"Jaloliddin Manguberdi kimlarga qarshi kurashgan?","Mo‘g‘ullarga","Rimliklarga","Salibchilarga","Makedonlarga","U Chingizxon qo‘shinlariga qarshi jang qilgan."],
+[3,"Berlin devori qaysi yili qulagan?","1989","1985","1991","1993","1989-yil 9-noyabrda chegara ochildi."]]},
+tabiat:{n:"Tabiat va hayvonot",i:"🦁",q:[
+[1,"Quruqlikdagi eng baland bo‘yli hayvon?","Jirafa","Fil","Tuya","Ot","Erkak jirafaning bo‘yi 5 metrdan oshadi."],
+[1,"Asalni qaysi hasharot yig‘adi?","Asalari","Chumoli","Pashsha","Ninachi","Asalarilar gul nektaridan asal tayyorlaydi."],
+[1,"«Cho‘l kemasi» deb qaysi hayvon ataladi?","Tuya","Eshak","Ot","Fil","Tuya o‘rkachida suv emas, yog‘ saqlaydi."],
+[1,"Qurbaqaning bolasi nima deyiladi?","Itbaliq","Jo‘ja","Qo‘zi","Qurt","Itbaliq suvda yashab, keyin qurbaqaga aylanadi."],
+[1,"Qaysi qush ucha olmaydi?","Tuyaqush","Burgut","Qaldirg‘och","Kaptar","Tuyaqush uchmaydi, lekin juda tez yuguradi."],
+[2,"Sayyoradagi eng katta hayvon?","Ko‘k kit","Afrika fili","Oq akula","Kashalot","Ko‘k kit 25–30 metrgacha yetadi."],
+[2,"O‘rgimchakning nechta oyog‘i bor?","8","6","10","12","Hasharotlarda 6, o‘rgimchaksimonlarda 8 ta."],
+[2,"O‘simliklar fotosintezda qaysi gazni yutadi?","Karbonat angidrid","Kislorod","Azot","Vodorod","Natijada kislorod ajralib chiqadi."],
+[2,"Uchadigan yagona sutemizuvchi?","Ko‘rshapalak","Uchar olmaxon","Pingvin","Tovus","Uchar olmaxon faqat sirpanib uchadi."],
+[2,"Quruqlikdagi eng tez yuguruvchi hayvon?","Gepard","Sher","Bo‘ri","Ot","Gepard qisqa masofada soatiga 100 km dan oshadi."],
+[3,"Sakkizoyoqning nechta yuragi bor?","3","1","2","8","Ikkitasi jabralarga, biri butun tanaga qon haydaydi."],
+[3,"Qaysi sutemizuvchi tuxum qo‘yadi?","O‘rdakburun","Kenguru","Delfin","Koala","O‘rdakburun va yexidnalar tuxum qo‘yadi."],
+[3,"Koala asosan nima yeydi?","Evkalipt bargi","Bambuk","Banan","Hasharot","Bambukni panda yeydi."],
+[3,"Dunyodagi eng baland daraxt turi?","Sekvoyya","Baobab","Eman","Chinor","Qirg‘oq sekvoyyasi 110 metrdan oshadi."],
+[3,"Kapalak ta’mni asosan nimasi bilan sezadi?","Oyoqlari","Qanotlari","Ko‘zlari","Qorni","Oyoqlaridagi retseptorlar o‘simlikni tanishga yordam beradi."]]},
+texno:{n:"Texnologiya",i:"💻",q:[
+[1,"Kompyuterga matn kiritish qurilmasi?","Klaviatura","Monitor","Kolonka","Printer","Klaviatura axborot kiritish qurilmasi."],
+[1,"Simsiz internet qanday ataladi?","Wi-Fi","USB","HDMI","GPS","Wi-Fi radio to‘lqinlar orqali ishlaydi."],
+[1,"Telegram nima?","Messenjer","Brauzer","Antivirus","Operatsion tizim","Xabar almashish ilovasi."],
+[1,"Qaysi biri brauzer?","Chrome","Windows","Excel","Photoshop","Brauzer veb-sahifalarni ochadi."],
+[1,"iPhone’ni qaysi kompaniya ishlab chiqaradi?","Apple","Samsung","Google","Nokia","Birinchi iPhone 2007-yilda taqdim etilgan."],
+[2,"Kompyuterning «miyasi» deb nima ataladi?","Protsessor","Qattiq disk","Monitor","Blok quvvati","Protsessor (CPU) buyruqlarni bajaradi."],
+[2,"Bir bayt necha bitdan iborat?","8","4","10","16","1 bayt = 8 bit."],
+[2,"HTML asosan nima uchun ishlatiladi?","Veb-sahifa tuzilishi","Rasm tahrirlash","Virus tozalash","Video siqish","HTML sahifaning skeletini belgilaydi."],
+[2,"Android tizimini hozir qaysi kompaniya rivojlantiradi?","Google","Apple","Intel","Sony","Google Android’ni 2005-yilda sotib olgan."],
+[2,"QR koddagi «QR» nimani anglatadi?","Tez javob","Sifatli rasm","Maxfiy kalit","Qisqa raqam","Quick Response — tez javob."],
+[3,"World Wide Web’ni kim ixtiro qilgan?","Tim Berners-Li","Bill Geyts","Stiv Jobs","Ilon Mask","U 1989-yilda CERN’da taklif qilgan."],
+[3,"Ikkilik sanoqda 1010 o‘nlikda nechaga teng?","10","8","12","5","8 + 2 = 10."],
+[3,"Python tilini kim yaratgan?","Gvido van Rossum","Linus Torvalds","Jeyms Gosling","Dennis Ritchi","Birinchi versiyasi 1991-yilda chiqqan."],
+[3,"Linux yadrosini kim yaratgan?","Linus Torvalds","Mark Sukerberg","Alan Tyuring","Larri Peyj","U 1991-yilda talaba paytida boshlagan."],
+[3,"HTTPS’dagi «S» nimani bildiradi?","Xavfsiz (Secure)","Server","Tezlik (Speed)","Tizim (System)","Ma’lumotlar shifrlab uzatiladi."]]},
+geo:{n:"Geografiya",i:"🌍",q:[
+[1,"O‘zbekiston poytaxti?","Toshkent","Samarqand","Nukus","Namangan","Toshkent mamlakatning eng katta shahri."],
+[1,"Fransiya poytaxti?","Parij","London","Rim","Madrid","Parij Eyfel minorasi bilan mashhur."],
+[1,"Yaponiya poytaxti?","Tokio","Seul","Pekin","Bangkok","Tokio dunyodagi yirik shaharlardan."],
+[1,"Eng katta okean qaysi?","Tinch okeani","Atlantika","Hind","Shimoliy Muz","U barcha quruqlikdan ham katta maydonni egallaydi."],
+[1,"Maydoni eng katta davlat?","Rossiya","Kanada","Xitoy","AQSh","Rossiya taxminan 17 mln km²."],
+[2,"Dunyodagi eng baland cho‘qqi?","Everest","K2","Elbrus","Kilimanjaro","Dengiz sathidan taxminan 8849 m."],
+[2,"Qoraqalpog‘iston poytaxti?","Nukus","Urganch","Xiva","Mo‘ynoq","Nukus Amudaryo bo‘yida joylashgan."],
+[2,"Avstraliya poytaxti?","Kanberra","Sidney","Melburn","Pert","Ko‘pchilik Sidney deb adashadi."],
+[2,"Misr orqali oqib, O‘rta dengizga quyiladigan daryo?","Nil","Amazonka","Kongo","Dajla","Nil dunyoning eng uzun daryolaridan."],
+[2,"Eng chuqur ko‘l qaysi?","Baykal","Kaspiy","Viktoriya","Tanganika","Baykal chuqurligi 1600 metrdan oshadi."],
+[3,"Kanada poytaxti?","Ottava","Toronto","Vankuver","Monreal","Ottava Ontario provinsiyasida."],
+[3,"Mariana botig‘i qaysi okeanda?","Tinch okeanida","Atlantikada","Hind okeanida","Shimoliy Muz okeanida","Dunyo okeanining eng chuqur joyi."],
+[3,"Qaysi davlat dengizga chiqish uchun kamida ikki davlatni kesib o‘tishi kerak?","O‘zbekiston","Qozog‘iston","Afg‘oniston","Mongoliya","O‘zbekiston va Lixtenshteyn shunday davlatlar."],
+[3,"Dunyodagi eng kichik davlat?","Vatikan","Monako","San-Marino","Malta","Maydoni yarim km² atrofida."],
+[3,"Braziliya poytaxti?","Brazilia","Rio-de-Janeyro","San-Paulu","Salvador","Poytaxt 1960-yilda ko‘chirilgan."]]},
+kino:{n:"Kino va multfilmlar",i:"🎬",q:[
+[1,"«Shrek» bosh qahramoni kim?","Ogr","Ajdar","Ritsar","Gnom","Shrek botqoqda yashaydigan yashil ogr."],
+[1,"«Sher Qirol»dagi kichik sher ismi?","Simba","Skar","Mufasa","Timon","Mufasa uning otasi."],
+[1,"«Muzlik yurak»da muzlatish kuchi kimda?","Elza","Anna","Olaf","Sven","Elza Annaning opasi."],
+[1,"Yog‘och bola Pinokkio yolg‘on gapirsa nima bo‘ladi?","Burni uzayadi","Qulog‘i o‘sadi","Sochi oqaradi","Kichrayib qoladi","Ertakni Karlo Kollodi yozgan."],
+[1,"«Tom va Jerri»da Jerri kim?","Sichqon","Mushuk","It","O‘rdak","Tom esa mushuk."],
+[2,"Garri Potter qaysi maktabda o‘qiydi?","Xogvarts","Narniya","Shirvud","Asgard","Sehrgarlik va jodugarlik maktabi."],
+[2,"«O‘yinchoqlar tarixi»dagi kovboy ismi?","Vudi","Bazz","Reks","Endi","Bazz — kosmik reynjer."],
+[2,"«Titanik» filmi rejissyori?","Jeyms Kemeron","Stiven Spilberg","Kristofer Nolan","Piter Jekson","Film 11 ta «Oskar» olgan."],
+[2,"«Kung-fu Panda» qahramoni ismi?","Po","Shifu","Lun","Uguey","Po oshxonadan jangchigacha yo‘l bosadi."],
+[2,"«Nemoni izlab» filmida Nemo qanday jonivor?","Baliq","Toshbaqa","Delfin","Qisqichbaqa","U qizg‘ish-oq masxaraboz baliq."],
+[3,"«O‘tkan kunlar» romani va filmi qahramoni?","Otabek","Anvar","Yo‘lchi","Sadriddin","Roman muallifi Abdulla Qodiriy."],
+[3,"«Shum bola» asarini kim yozgan?","G‘afur G‘ulom","Oybek","Said Ahmad","O‘tkir Hoshimov","Asar asosida film ham olingan."],
+[3,"«Ruhlar olib ketgan» (Spirited Away) rejissyori?","Hayao Miyadzaki","Akira Kurosava","Makoto Sinkay","Isao Takahata","Studio Ghibli asari."],
+[3,"1928-yilgi ovozli «Steamboat Willie» multfilmi qahramoni?","Mikki Maus","Donald Dak","Gufi","Bembi","«Steamboat Willie», 1928-yil."],
+[3,"«Alisa mo‘jizalar mamlakatida» asarini kim yozgan?","Lyuis Kerroll","Mark Tven","Jyul Vern","Andersen","Asar 1865-yilda nashr etilgan."]]},
+koinot:{n:"Koinot",i:"🚀",q:[
+[1,"Biz qaysi sayyorada yashaymiz?","Yer","Mars","Venera","Yupiter","Yer Quyoshdan uchinchi sayyora."],
+[1,"Quyosh nima?","Yulduz","Sayyora","Yo‘ldosh","Kometa","U bizga eng yaqin yulduz."],
+[1,"Yerning tabiiy yo‘ldoshi?","Oy","Titan","Fobos","Yevropa","Oy Yerni taxminan 27 kunda aylanadi."],
+[1,"«Qizil sayyora» qaysi?","Mars","Saturn","Neptun","Merkuriy","Rangi temir oksidi tufayli."],
+[1,"Halqalari bilan mashhur sayyora?","Saturn","Mars","Venera","Yer","Halqalar muz va tosh bo‘laklaridan iborat."],
+[2,"Eng katta sayyora qaysi?","Yupiter","Saturn","Uran","Neptun","Unga 1300 ga yaqin Yer sig‘adi."],
+[2,"Koinotga birinchi uchgan inson?","Yuriy Gagarin","Nil Armstrong","Baz Oldrin","Alan Shepard","1961-yil 12-aprel."],
+[2,"Oyga birinchi qadam qo‘ygan inson?","Nil Armstrong","Yuriy Gagarin","Maykl Kollinz","Jon Glenn","1969-yil, Apollon-11."],
+[2,"Quyoshga eng yaqin sayyora?","Merkuriy","Venera","Yer","Mars","Merkuriy eng kichik sayyora ham."],
+[2,"Galaktikamiz nomi?","Somon yo‘li","Andromeda","Orion","Sirius","Unda yuz milliardlab yulduz bor."],
+[3,"Eng issiq sayyora qaysi?","Venera","Merkuriy","Mars","Yupiter","Qalin atmosfera issiqni ushlab qoladi."],
+[3,"Quyosh nuri Yerga taxminan qancha vaqtda yetadi?","8 daqiqa","8 soniya","1 soat","1 kun","Aniqrog‘i 8 daqiqa 20 soniya atrofida."],
+[3,"O‘zbek ildizli qaysi kosmonavt koinotga uchgan?","Solijon Sharipov","To‘xtar Aubakirov","Musa Manarov","Anatoliy Solovyov","U 1998 va 2004–2005-yillarda uchgan."],
+[3,"Yorug‘lik yili nimani o‘lchaydi?","Masofani","Vaqtni","Yorqinlikni","Massani","Yorug‘lik bir yilda bosib o‘tadigan yo‘l."],
+[3,"Qaysi sayyora yonboshlab aylanadi?","Uran","Mars","Yupiter","Merkuriy","O‘qi taxminan 98° ga og‘gan."]]},
+sport:{n:"Sport",i:"⚽",q:[
+[1,"Futbolda bir jamoadan maydonga necha kishi tushadi?","11","9","10","12","Darvozabon bilan birga 11 kishi."],
+[1,"Kurash qaysi xalqning milliy sporti sifatida mashhur?","O‘zbek","Braziliyalik","Kanadalik","Norveg","O‘zbek kurashi xalqaro sport turiga aylangan."],
+[1,"Ringda qo‘lqop bilan bellashiladigan sport?","Boks","Tennis","Golf","Suzish","O‘zbek bokschilari Olimpiadada kuchli."],
+[1,"Tennisda o‘yinchi qo‘lida nima bo‘ladi?","Raketka","Tayoq","Qo‘lqop","Qilich","Raketka bilan koptok to‘rdan oshiriladi."],
+[1,"Shaxmatda eng muhim dona?","Shoh","Farzin","Rux","Ot","Shoh mot bo‘lsa, o‘yin tugaydi."],
+[2,"Olimpiya bayrog‘ida nechta halqa bor?","5","4","6","7","Ular qit’alar birligini ifodalaydi."],
+[2,"Basketbol jamoasidan maydonda necha kishi o‘ynaydi?","5","6","7","11","Har jamoadan 5 kishi."],
+[2,"Voleybol jamoasidan maydonda necha kishi bo‘ladi?","6","5","7","8","Har tomonda 6 o‘yinchi."],
+[2,"Yozgi Olimpiada odatda necha yilda bir o‘tadi?","4","2","3","5","To‘rt yillik davr olimpiada deyiladi."],
+[2,"2022-yilgi futbol jahon chempioni?","Argentina","Fransiya","Braziliya","Xorvatiya","Finalda penaltilarda Fransiyani yengdi."],
+[3,"Marafon masofasi qancha?","42,195 km","40 km","21,1 km","50 km","21,1 km — yarim marafon."],
+[3,"2024-yilgi yozgi Olimpiada qayerda o‘tdi?","Parij","Tokio","Los-Anjeles","London","O‘zbekiston u yerda 8 ta oltin oldi."],
+[3,"Zamonaviy Olimpiadalar birinchi marta qayerda o‘tgan?","Afina","Rim","Parij","London","1896-yil."],
+[3,"Rustam Qosimjonov qaysi sportda jahon chempioni bo‘lgan?","Shaxmat","Boks","Kurash","Dzyudo","2004-yilda FIDE jahon chempioni."],
+[3,"Snukerda qizil sharning qiymati necha ochko?","1","3","5","7","Eng qimmati qora shar — 7 ochko."]]}
+};
+
+const LOGO="data:image/png;base64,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";
+const PHRASES={
+start:["Qani, bilimlaringni sinab ko‘ramiz!","Bu savolni topish oson bo‘lmasa kerak!","Tayyormisan? Unda boshladik!","Do‘ppimni to‘g‘rilab oldim. Eshit!","Mana senga yangi jumboq!","Miyangni ishga tushir!"],
+wrong:["Voy, buni ham bilmadingmi? 😂","Baribir topolmading!","Mayli, keyingi safar omad kulib boqadi!","Menimcha, biroz ko‘proq kitob o‘qishing kerak!","Do‘ppimga qasam, bu xato edi! 😄","Yaqin ham kelmading!"],
+right:["Voy, qanday topding?!","Ha-a, sen ancha bilimdon ekansan!","Bu safar omad sen tomonda!","Hmm, meni hayron qoldirding!","Qoyil! Lekin keyingisi qiyinroq.","Do‘ppimni yechaman senga!"],
+streak:["Sen meni yengmoqchimisan?","To‘xta, sen juda kuchayib ketyapsan!","Yana to‘g‘ri?! Kimdan so‘rayapsan?","Protsessorim qizib ketdi!"],
+hard:["Savollar oson tuyulyaptimi?","Endi tamomsan!","Bu savolga ham javob topsang, tan beraman!","Mana bunisida ter to‘kasan!"],
+timeout:["Uxlab qoldingmi? ⏰","Vaqt tugadi, do‘stim!","O‘ylab-o‘ylab, vaqtni boy berding!"],
+s1:["Hali ham tirik ekansan!","Boshlanishi yomon emas!","Qizishib ol, asosiysi oldinda!"],
+s2:["Endi haqiqiy savollar boshlanadi!","Hali ham tirik ekansan!","Bir xato — va hammasi tugaydi!"],
+s3:["Voy, bu darajaga yetib keldingmi?!","Bir xato — va hammasi tugaydi!","Endi tamomsan!","Savollar oson tuyulyaptimi?"],
+c3:["x2 combo! Qo‘ling issiq-ku!","Uchta ketma-ket? Tasodif bo‘lsa kerak! 😄"],
+c5:["x3 combo! Do‘ppim uchib ketay dedi!","Beshta?! Protsessorim terlab ketdi!"],
+c10:["MAX COMBO! Ustoz, meni shogirdlikka oling! 😂","O‘nta! Men endi choy damlayman!"],
+menu:["Salom! Bellashamizmi?","Bugun meni yenga olasanmi?","Do‘ppi joyida, savollar tayyor!","Survival’da necha savol chidaysan?"]};
+const BOTNAMES=[["Zukko Zara","🦊"],["Bilag‘on Bek","🦉"],["Aqlli Anvar","🐯"],["Chaqqon Chaman","🐰"],["Dono Dilshod","🐻"],["Sinchkov Sevara","🐼"]];
+const LEVELS={oson:["Oson",.45,4,11],orta:["O‘rta",.65,3,9.5],qiyin:["Qiyin",.8,2,8]};
+const AVATARS=["😎","🧑‍🎓","👧","👦","🦁","🦅","🐱","🚀","⚽","🎨","👑","🤖"];
+const KEY="doppivoy-v1";
+const DEF={name:"Mehmon",av:"😎",best:0,games:0,wins:0,correct:0,answered:0,survBest:0,surv:[],battles:[],seen:[],sound:true,music:true,mv:.5,sv:.7,vib:true,count:10,level:"orta",cat:"mix",xp:0,ach:[],day:{},miss:[],played:[],cs:{},winRow:0};
+const fresh=()=>JSON.parse(JSON.stringify(DEF));
+let S=fresh();
+try{S={...fresh(),...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const ALL=[];
+for(const [k,c] of Object.entries(CATS)) c.q.forEach((r,i)=>ALL.push({id:k+i,cat:k,d:r[0],q:r[1],a:r[2],w:r.slice(3,6),info:r[6]}));
+
+const $=s=>document.querySelector(s), app=$("#app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const rand=a=>a[Math.random()*a.length|0];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const bags={},last={};
+function say(g){ // takrorlanmaydigan tasodifiy gap
+  if(!bags[g]||!bags[g].length) bags[g]=shuffle(PHRASES[g]);
+  let t=bags[g].pop(); if(t===last.t&&bags[g].length){bags[g].unshift(t);t=bags[g].pop()}
+  return last.t=t;
+}
+
+/* Barcha ovozlar Web Audio bilan yaratiladi: tashqi fayl yo'q */
+let actx,sfxBus,musBus,want="menu",cur=null,curGain,step=0,nextAt=0;
+function initAudio(){
+  try{
+    if(!actx){actx=new(window.AudioContext||window.webkitAudioContext)();
+      sfxBus=actx.createGain();musBus=actx.createGain();sfxBus.connect(actx.destination);musBus.connect(actx.destination);vols();setInterval(seq,80)}
+    if(actx.state!=="running")actx.resume();
+  }catch(e){}
+}
+function vols(){if(!actx)return;sfxBus.gain.value=S.sound?S.sv:0;musBus.gain.setTargetAtTime(S.music?S.mv*.6:0,actx.currentTime,.2)}
+function tone(f,at,dur,vol,type,out){
+  const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=f;
+  g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+Math.min(.03,dur/4));g.gain.exponentialRampToValueAtTime(.001,at+dur);
+  o.connect(g).connect(out);o.start(at);o.stop(at+dur+.02);
+}
+/* nota, oraliq, uzunlik, balandlik, turi */
+const SFX={click:[[700],0,.06,.12,"sine"],ask:[[587,880],.09,.18,.12,"sine"],ok:[[523,659,784],.08,.22,.2,"triangle"],
+bad:[[233,175],.13,.22,.18,"triangle"],warn:[[880],0,.09,.1,"sine"],time:[[440,440,294],.14,.16,.18,"triangle"],
+coin:[[988,1319],.07,.14,.12,"sine"],combo:[[523,659,784,1047,1319],.06,.2,.15,"triangle"],
+win:[[523,523,659,784,659,784,1047],.13,.3,.18,"triangle"],lose:[[392,370,330,262],.22,.4,.16,"triangle"],stage:[[196,294,392,587],.11,.35,.18,"triangle"]};
+function sfx(n,delay=0){
+  if(!S.sound)return; initAudio(); if(!actx)return;
+  const[f,gap,d,v,t]=SFX[n],at=actx.currentTime+delay;f.forEach((x,i)=>tone(x,at+i*gap,d,v,t,sfxBus));
+}
+/* musiqa: qadam (soniya), akkordlar, kuy tartibi */
+const C=[262,330,392],Am=[220,262,330],F=[175,220,262],G7=[196,247,294],Dm=[147,175,220],E=[165,208,247];
+const MUS={menu:[.27,[C,Am,F,G7],[0,2,1,2,0,1,2,1]],quiz:[.42,[Am,F,C,G7],[0,-1,1,-1,2,-1,1,-1]],
+surv:[.22,[Am,Am,Dm,E],[0,0,1,0,2,0,1,0]],win:[.25,[C,F,G7,C],[0,1,2,1,2,1,0,2]],lose:[.5,[Am,Dm,E,Am],[2,-1,1,-1,0,-1,-1,-1]]};
+function seq(){
+  if(!actx||actx.state!=="running"||document.hidden)return;
+  const t=actx.currentTime;
+  if(cur!==want){
+    if(curGain){const old=curGain;old.gain.setTargetAtTime(0,t,.25);setTimeout(()=>old.disconnect(),1800)}
+    cur=want;step=0;nextAt=t+.1;curGain=actx.createGain();curGain.gain.value=0;curGain.gain.setTargetAtTime(1,t,.4);curGain.connect(musBus);
+  }
+  if(!S.music)return;
+  const[len,ch,pat]=MUS[cur]; if(nextAt<t)nextAt=t+.05;
+  while(nextAt<t+.3){
+    const c=ch[(step>>3)%ch.length],p=pat[step%8];
+    if(step%8===0){c.forEach(f=>tone(f,nextAt,len*8,.035,"sine",curGain));tone(c[0]/2,nextAt,len*4,.09,"sine",curGain)}
+    if(p>=0)tone(c[p]*2,nextAt,len*1.6,.05,"triangle",curGain);
+    if(cur==="surv"&&step%2===0)tone(c[0]/2,nextAt,.12,.08,"sine",curGain);
+    step++;nextAt+=len;
+  }
+}
+["pointerdown","keydown"].forEach(e=>document.addEventListener(e,initAudio,{passive:true}));
+document.addEventListener("visibilitychange",()=>{if(actx){document.hidden?actx.suspend():actx.resume()}});
+function fx(cls,text="",color=""){const d=document.createElement("div");d.className=cls;d.textContent=text;if(color)d.style.setProperty("--c",color);document.body.append(d);setTimeout(()=>d.remove(),1400)}
+function sparks(el){if(!el)return;const r=el.getBoundingClientRect();for(let i=0;i<14;i++){const p=document.createElement("i"),g=i/14*6.283;p.className="spark";p.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;background:${i%2?"#4cf5e3":"#22c77a"};--x:${Math.cos(g)*110}px;--y:${Math.sin(g)*70}px`;document.body.append(p);setTimeout(()=>p.remove(),750)}}
+function count(el,from,to){if(!el)return;const t0=performance.now();(function f(t){const k=Math.min(1,Math.max(0,(t-t0)/600));el.textContent=Math.round(from+(to-from)*k);if(k<1&&el.isConnected)requestAnimationFrame(f)})(t0)}
+const multOf=n=>n>=10?4:n>=5?3:n>=3?2:1, comboName=n=>n>=10?"MAX COMBO":"x"+multOf(n)+" COMBO";
+const buzz=p=>{if(S.vib)try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+function confetti(){for(let i=0;i<36;i++){const c=document.createElement("i");c.className="confetti";c.style.cssText=`left:${Math.random()*100}%;background:${rand(["#4cf5e3","#ff9f1c","#ff5d8f","#e9eefc","#8b6dff"])};animation-delay:${Math.random()*.7}s`;document.body.append(c);setTimeout(()=>c.remove(),3400)}}
+
+const MOOD={idle:"",happy:"✨",laugh:"😂",wow:"❗",think:"💭",worry:"😰",party:"🎉"};
+const dv=(cls="",mood="idle")=>`<div class="dv ${mood} ${cls}"><span class="f"><img src="${LOGO}" alt="Doppivoy"><b></b><b></b><s></s></span><i>${MOOD[mood]}</i></div>`;
+function react(mood,text){
+  const d=$("#host .dv"); if(!d) return;
+  d.className="dv"; void d.offsetWidth; d.className="dv talk "+mood; d.querySelector("i").textContent=MOOD[mood];
+  $("#host .bubble").textContent=text;
+}
+const host=(mood,text)=>`<div class="say" id="host">${dv("talk",mood)}<div class="bubble" aria-live="polite">${esc(text)}</div></div>`;
+
+const level=()=>1+(S.xp/200|0);
+const xpBar=()=>`<div class="card">⭐ ${level()}-daraja <span class="mute">· ${S.xp%200}/200 XP</span><div class="xp"><b style="width:${S.xp%200/2}%"></b></div></div>`;
+function toast(t,delay=0){setTimeout(()=>{const d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2900)},delay)}
+function addXP(n){const l=level();S.xp+=n;if(level()>l){fx("pop","⭐ "+level()+"-daraja!");sfx("win",.9);confetti()}}
+const ACH=[["🥇","Birinchi g‘alaba",()=>S.wins>=1],["🎯","10 ta to‘g‘ri javob",()=>S.correct>=10],["📚","50 ta to‘g‘ri javob",()=>S.correct>=50],["💯","100 ta savolga javob",()=>S.answered>=100],["👑","5 ta ketma-ket g‘alaba",()=>S.winRow>=5],["🔥","Survival’da 20 ta savol",()=>S.survBest>=20],["🗺️","Barcha kategoriyalar",()=>S.played.length>=Object.keys(CATS).length]];
+function checkAch(){let k=0;ACH.forEach(([i,n,ok])=>{if(!S.ach.includes(n)&&ok()){S.ach.push(n);toast(i+" Yutuq ochildi: "+n,k++*3000);sfx("combo",.3)}});if(k)save()}
+const TASKS=[["20 ta savolga javob ber",20,"n"],["5 ta to‘g‘ri javobni ketma-ket top",5,"best"],["Bir marta Survival o‘yna",1,"surv"]];
+function today(){const d=new Date().toLocaleDateString("ru-RU");if(S.day.d!==d)S.day={d,n:0,run:0,best:0,surv:0,got:[]};return S.day}
+function checkTasks(){const t=today();TASKS.forEach(([name,max,key],i)=>{if(t[key]>=max&&!t.got.includes(i)){t.got.push(i);addXP(50);toast("📅 Topshiriq bajarildi: +50 XP")}});save()}
+function record(q,ok){
+  const t=today();t.n++;t.run=ok?t.run+1:0;t.best=Math.max(t.best,t.run);
+  const c=S.cs[q.cat]||(S.cs[q.cat]=[0,0]);c[1]++;if(ok)c[0]++;
+  S.miss=S.miss.filter(m=>m.id!==q.id);
+  if(!ok)S.miss=[{id:q.id,pick:G.pick===null?"":G.opts[G.pick]},...S.miss].slice(0,100);
+  else addXP(q.d*10);
+  checkTasks();checkAch();
+}
+function useHelp(k){
+  if(G.locked||!G.help[k])return;
+  if(k==="swap"){
+    const taken=new Set([...(G.list||[]).map(q=>q.id),...(G.used||[]),G.q.id]);
+    let nq;
+    if(G.mode==="surv")nq=nextSurv();
+    else{const pool=ALL.filter(q=>!taken.has(q.id)&&(S.cat==="mix"||q.cat===S.cat));const same=pool.filter(q=>q.d===G.q.d);nq=rand(same.length?same:pool)}
+    if(!nq)return toast("Almashtirishga savol qolmadi");
+    G.help[k]=0;(G.swapped||(G.swapped=[])).push(G.q.id);
+    if(G.mode==="surv")G.next=nq;else G.list[G.i]=nq;
+    return question();
+  }
+  G.help[k]=0;$(`[data-h="${k}"]`).disabled=true;
+  if(k==="time")G.left+=10;
+  else shuffle([...app.querySelectorAll(".ans button")].filter((b,j)=>G.opts[j]!==G.q.a)).slice(0,2).forEach(b=>{b.disabled=true;b.classList.add("gone")});
+}
+function tasks(){const t=today();save();page(`${header("Kunlik topshiriqlar")}${TASKS.map(([n,max,key],i)=>`<div class="card">${t.got.includes(i)?"✅":"⬜"} ${n}<div class="xp"><b style="width:${Math.min(1,t[key]/max)*100}%"></b></div><small class="mute">${Math.min(t[key],max)}/${max} · mukofot 50 XP</small></div>`).join("")}<p class="mute">Har kuni yangilanadi.</p>`)}
+const achList=()=>`<div class="card">${ACH.map(([i,n])=>`<div class="row"><span>${S.ach.includes(n)?i:"🔒"} ${n}</span><b>${S.ach.includes(n)?"✓":""}</b></div>`).join("")}</div>`;
+function achieve(){checkAch();page(header("Yutuqlar")+achList())}
+function mistakes(){
+  const list=S.miss.map(m=>({...m,q:ALL.find(q=>q.id===m.id)})).filter(m=>m.q);
+  page(`${header("Xatolar daftarim")}${list.length?`<button class="primary" id="fix">Qayta ishlash</button>`:`<p class="mute">Hozircha xato yo‘q.</p>`}${list.map(m=>`<div class="card"><small class="mute">${CATS[m.q.cat].n}</small><p>${esc(m.q.q)}</p><p>❌ ${esc(m.pick||"Javob berilmadi")}</p><p>✅ ${esc(m.q.a)}</p><small class="mute">${esc(m.q.info)}</small></div>`).join("")}`,
+  {"#fix":()=>{G={mode:"battle",fix:1,list:shuffle(list.map(m=>m.q)).slice(0,10),bots:[],i:0,score:0,right:0,streak:0,done:0};question()}});
+}
+function stats(){page(`${header("Umumiy statistika")}${xpBar()}<div class="stats">${[[S.games,"O‘yinlar"],[S.wins,"G‘alabalar"],[S.answered,"Javoblar"],[S.answered?Math.round(S.correct/S.answered*100)+"%":"—","Aniqlik"]].map(([v,t])=>`<div><b>${v}</b>${t}</div>`).join("")}</div><div class="card">${Object.entries(CATS).map(([k,c])=>`<div class="row"><span>${c.i} ${c.n}</span><b>${(S.cs[k]||[0,0]).join("/")}</b></div>`).join("")}</div>`)}
+function importData(text){
+  try{const o=JSON.parse(text,(k,v)=>typeof v==="string"?v.replace(/[<>"]/g,""):v),n=fresh();
+    if(!o||typeof o.best!=="number")throw 0;
+    for(const k in n)if(k in o&&typeof o[k]===typeof n[k]&&Array.isArray(o[k])===Array.isArray(n[k]))n[k]=o[k];
+    S=n;save();vols();toast("Ma’lumotlar tiklandi");settings()}catch(e){toast("Matn noto‘g‘ri. Eksport qilingan matnni to‘liq qo‘ying.")}
+}
+let G=null, tick=null, timers=[];
+function stop(){clearInterval(tick);tick=null;timers.forEach(clearTimeout);timers=[]}
+function page(html,binds={}){
+  want="menu";
+  app.innerHTML=`<div class="screen">${html}</div>`; app.scrollTop=0;
+  app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{sfx("click");go(b.dataset.go)});
+  for(const [sel,fn] of Object.entries(binds)) app.querySelectorAll(sel).forEach(b=>b.onclick=()=>{sfx("click");fn(b)});
+}
+const header=t=>`<div class="top"><button data-go="home" aria-label="Orqaga">←</button><h2>${t}</h2></div>`;
+function go(n){stop();G=null;({home,setup,survival:survIntro,rating,profile,settings,tasks,achieve,mistakes,stats})[n]()}
+
+const tgLink=()=>`<a class="tg" href="https://t.me/doppivoybot" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="120" fill="#fff"/><path fill="#229ed9" d="M54 118c35-15 58-25 70-30 33-14 40-16 45-16 1 0 3 0 5 2 1 1 1 3 1 4v7c-2 19-10 65-14 86-2 9-5 12-9 12-7 1-13-5-20-9l-28-19c-12-8-4-13 3-20 2-2 34-31 34-34 0 0 0-2-1-2-1-1-2-1-3 0-1 0-21 13-59 39-6 4-11 6-15 5-5 0-14-3-21-5-8-3-15-4-15-9 1-3 4-7 28-11z"/></svg><span><b>Doppivoy bot</b><small>Telegramda ochish</small></span></a>`;
+function home(){
+  page(`<h1>Doppivoydan<br><span>savollar</span></h1>
+  <div class="hero">${dv("big")}</div>
+  <div class="card" style="text-align:center">${esc(say("menu"))}</div>
+  <button class="primary" data-go="setup">▶ O‘yinni boshlash</button>
+  <button class="survive" data-go="survival">🔥 Survival</button>
+  ${tgLink()}
+  <div class="grid3"><button data-go="rating">🏆<br>Reyting</button><button data-go="profile">${S.av}<br>Profil</button><button data-go="settings">⚙️<br>Sozlamalar</button></div>
+  <div class="grid2"><button data-go="tasks">📅 Topshiriqlar</button><button data-go="achieve">🏅 Yutuqlar</button><button data-go="mistakes">📓 Xatolarim</button><button data-go="stats">📊 Statistika</button></div>`);
+  checkAch();
+}
+
+function setup(){
+  const cats=[["mix",{i:"🎲",n:"Aralash"}],...Object.entries(CATS)];
+  page(`${header("Bellashuv")}
+  <p class="mute">Kategoriya</p>
+  <div class="grid3">${cats.map(([k,c])=>`<button class="cat ${S.cat===k?"sel":""}" data-k="${k}">${c.i}<br>${c.n}</button>`).join("")}</div>
+  <p class="mute">Bot raqiblar darajasi</p>
+  <div class="grid3">${Object.entries(LEVELS).map(([k,l])=>`<button class="lvl ${S.level===k?"sel":""}" data-k="${k}">${l[0]}<br><small>${l[1]*100}%</small></button>`).join("")}</div>
+  <button class="primary" id="play">Boshladik!</button>`,{
+    ".cat":b=>{S.cat=b.dataset.k;save();mark(".cat",b)},
+    ".lvl":b=>{S.level=b.dataset.k;save();mark(".lvl",b)},
+    "#play":startBattle});
+}
+const mark=(s,b)=>app.querySelectorAll(s).forEach(x=>x.classList.toggle("sel",x===b));
+
+/* Ko‘rilmagan savollar birinchi tanlanadi */
+function draw(pool,n){
+  const seen=new Set(S.seen);
+  let fresh=shuffle(pool.filter(q=>!seen.has(q.id)));
+  if(fresh.length<n){const ids=new Set(pool.map(q=>q.id));S.seen=S.seen.filter(i=>!ids.has(i));fresh=[...fresh,...shuffle(pool.filter(q=>!fresh.includes(q)))]}
+  return fresh.slice(0,n);
+}
+function startBattle(){
+  const pool=S.cat==="mix"?ALL:ALL.filter(q=>q.cat===S.cat);
+  const list=draw(pool,S.count).sort((a,b)=>a.d-b.d);
+  G={mode:"battle",list,i:0,score:0,right:0,streak:0,done:0,
+    bots:shuffle(BOTNAMES).slice(0,3).map(([n,av])=>({n,av,score:0}))};
+  question();
+}
+function survIntro(){
+  page(`${header("Survival")}
+  ${host("think","Bir xato — va hammasi tugaydi!")}
+  <div class="card"><p>⏱ Har savolga 15 soniya</p><p>💀 Bitta xato yoki vaqt tugasa, o‘yin tugaydi</p><p>📈 Savollar bosqichma-bosqich qiyinlashadi</p></div>
+  <div class="stats"><div><b>${S.survBest}</b>Rekordingiz</div><div><b>${ALL.length}</b>Savollar bazasi</div></div>
+  <button class="survive" id="play">🔥 Tirik qolishga urinish</button>`,{"#play":()=>{G={mode:"surv",used:new Set(),i:0,score:0,right:0,streak:0,done:0};question()}});
+}
+function nextSurv(){
+  const d=G.i<5?1:G.i<10?2:3;
+  let pool=ALL.filter(q=>q.d===d&&!G.used.has(q.id));
+  if(!pool.length) pool=ALL.filter(q=>q.d>=2&&!G.used.has(q.id));
+  if(!pool.length) return null;
+  const q=draw(pool,1)[0]; G.used.add(q.id); return q;
+}
+
+function question(){
+  stop();
+  const surv=G.mode==="surv";
+  const q=surv?G.next||nextSurv():G.list[G.i]; G.next=null; G.help||(G.help={half:1,time:1,swap:1});
+  if(!q) return finish();
+  if(!S.seen.includes(q.id)){S.seen.push(q.id);save()}
+  G.q=q; G.locked=false; G.pick=null; G.left=15; G.opts=shuffle([q.a,...q.w]);
+  let line,mood="idle";
+  if(surv&&G.i>0){line=say(G.i<5?"s1":G.i<10?"s2":"s3");mood=G.i<5?"happy":G.i<10?"think":"wow"}
+  else if(q.d===3){line=say("hard");mood="think"}
+  else line=say("start");
+  if(surv&&G.i>=5&&mood!=="wow")mood="worry";
+  const c=CATS[q.cat];
+  page(`<div class="top"><button id="quit" aria-label="Chiqish">✕</button><h2 style="flex:1">${surv?"🔥 "+(G.i+1)+"-savol":(G.i+1)+" / "+G.list.length}</h2>${multOf(G.streak)>1?`<span class="combo">🔥 ${comboName(G.streak)}</span>`:""}<h2 id="score">${G.score}</h2></div>
+  ${host(mood,line)}
+  <div class="timer"><div class="bar" id="bar"><b></b></div><div class="num" id="num">15</div></div>
+  <div class="grid3 helps">${[["half","50/50"],["time","+10 soniya"],["swap","🔄 Almashtirish"]].map(([k,n])=>`<button data-h="${k}" ${G.help[k]?"":"disabled"}>${n}</button>`).join("")}</div>
+  <div class="card q"><small>${c.i} ${c.n} · ${["Oson","O‘rta","Qiyin"][q.d-1]}</small>${esc(q.q)}</div>
+  <div class="ans">${G.opts.map((o,i)=>`<button data-i="${i}"><span>${"ABCD"[i]}</span>${esc(o)}</button>`).join("")}</div>
+  ${surv?"":`<div class="players" id="players"></div>`}
+  <div id="after"></div>`);
+  app.querySelectorAll(".ans button").forEach(b=>b.onclick=()=>choose(+b.dataset.i));
+  $("#quit").onclick=askQuit;
+  app.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{sfx("click");useHelp(b.dataset.h)});
+  if(!S.played.includes(q.cat)){S.played.push(q.cat);save()}
+  if(!surv){
+    const l=LEVELS[S.level];
+    G.bots.forEach(b=>{b.at=l[2]+Math.random()*(l[3]-l[2]);b.ok=Math.random()<l[1];b.ans=false});
+    drawPlayers();
+  }
+  want=surv?"surv":"quiz";
+  if(surv&&(G.i===5||G.i===10)){fx("pop",G.i===5?"O‘rta bosqich!":"Qiyin bosqich!");fx("flash","","#8b3dff");sfx("stage")}else sfx("ask");
+  run();
+}
+function run(){
+  let prev=Date.now();
+  tick=setInterval(()=>{
+    const now=Date.now(); G.left-=(now-prev)/1000; prev=now;
+    const used=15-G.left;
+    if(G.mode==="battle") G.bots.forEach(b=>{if(!b.ans&&used>=b.at){b.ans=true;drawPlayers()}});
+    const left=Math.max(0,G.left), bar=$("#bar");
+    bar.firstChild.style.transform=`scaleX(${Math.min(1,left/15)})`; bar.classList.toggle("low",left<=5); bar.classList.toggle("mid",left<=10); bar.parentNode.classList.toggle("last",left<=5); bar.parentNode.classList.toggle("shk",left<=3);
+    const n=Math.ceil(left); if($("#num").textContent!=n){$("#num").textContent=n;if(n<=5&&n>0&&!G.locked)sfx("warn")}
+    if(left<=0) G.locked?reveal():(G.locked=true,reveal());
+  },100);
+}
+function drawPlayers(shown){
+  const el=$("#players"); if(!el) return;
+  const me={n:S.name,av:S.av,score:G.score,ans:G.pick!==null,ok:G.pick!==null&&G.opts[G.pick]===G.q.a};
+  el.innerHTML=[me,...G.bots].map(p=>`<div class="pl ${shown?(p.ok&&p.ans?"ok":"no"):p.ans?"done":""}"><div>${p.av}</div><p>${esc(p.n.split(" ").pop())}</p><b>${p.score}</b><p class="mute">${shown?(p.ans?(p.ok?"✓":"✗"):"—"):p.ans?"javob berdi":"o‘ylayapti"}</p></div>`).join("");
+}
+const points=left=>100+Math.round(Math.min(15,Math.max(0,left))/15*50);
+function choose(i){
+  if(G.locked) return;
+  sfx("click"); G.locked=true; G.pick=i; G.pickLeft=G.left;
+  app.querySelectorAll(".ans button").forEach((b,j)=>{b.disabled=true;if(j===i)b.classList.add("sel")});
+  if(G.mode==="surv"){clearInterval(tick);timers.push(setTimeout(reveal,500));return}
+  drawPlayers(); react("think","Hmm… raqiblarni kutamiz.");
+  // qolgan botlar tezroq javob beradi (bot bonusi asl tezligida hisoblanadi)
+  G.bots.filter(b=>!b.ans).forEach((b,k)=>timers.push(setTimeout(()=>{b.ans=true;drawPlayers()},300+k*300)));
+  clearInterval(tick); timers.push(setTimeout(reveal,1400));
+}
+function reveal(){
+  if(!G||G.shown===G.q) return;
+  G.shown=G.q; stop(); $(".timer").classList.remove("last","shk");
+  const q=G.q, ok=G.pick!==null&&G.opts[G.pick]===q.a, surv=G.mode==="surv";
+  app.querySelectorAll(".ans button").forEach((b,j)=>{b.disabled=true;b.classList.remove("sel");if(G.opts[j]===q.a)b.classList.add("right");else if(j===G.pick)b.classList.add("wrong")});
+  let gain=0,bonus=0; const before=G.score; G.done++; S.answered++;
+  if(ok){gain=points(G.pickLeft);G.right++;G.streak++;S.correct++;bonus=gain*(multOf(G.streak)-1);G.score+=gain+bonus;buzz(40);
+    sfx("ok");sfx("coin",.35);fx("flash","","#22c77a");sparks($(".ans .right"));
+    if([3,5,10].includes(G.streak)){fx("pop","🔥 "+comboName(G.streak));sfx("combo",.65)}}
+  else{G.streak=0;sfx(G.pick===null?"time":"bad");fx("flash","","#ff4d6d");buzz([80,60,80])}
+  if(!surv){
+    G.bots.forEach(b=>{if(b.at<15){b.ans=true;if(b.ok)b.score+=points(15-b.at)}else b.ans=false});
+    drawPlayers(true);
+  }
+  record(q,ok); app.querySelectorAll("[data-h]").forEach(b=>b.disabled=true); save(); count($("#score"),before,G.score);
+  if(ok&&[3,5,10].includes(G.streak)) react("party",say("c"+G.streak));
+  else if(ok) G.streak>=3?react("wow",say("streak")):react(G.streak===2?"happy":"wow",say("right"));
+  else react("laugh",say(G.pick===null?"timeout":"wrong"));
+  const end=surv?!ok:G.i>=G.list.length-1;
+  $("#after").className="after";
+  $("#after").innerHTML=`<p><b>${ok?"✅ To‘g‘ri! +"+gain+" ball":(G.pick===null?"⏰ Vaqt tugadi":"❌ Noto‘g‘ri")}</b>${ok&&gain>100?` <span class="mute">(tezlik bonusi +${gain-100})</span>`:""}${bonus?` <span class="combo">${comboName(G.streak)} +${bonus}</span>`:""}</p><p>${esc(q.info)}</p><button class="primary" id="next">${end?"Natijani ko‘rish":"Keyingi savol →"}</button>`;
+  $("#next").onclick=()=>{sfx("click");if(end)finish();else{G.i++;question()}};
+  $("#after").scrollIntoView({behavior:"smooth",block:"end"});
+}
+function askQuit(){
+  const locked=G.locked; if(!locked) clearInterval(tick);
+  const paused=G.shown===G.q;
+  if(locked&&!paused){stop()}
+  const m=document.createElement("div");m.className="modal";
+  m.innerHTML=`<div class="card"><h2>Chiqasanmi?</h2><p>Qochyapsanmi-a? 😄 Bu o‘yin natijasi saqlanmaydi.</p><button class="primary" id="stay">Davom etaman</button><button id="leave">Chiqish</button></div>`;
+  app.firstChild.append(m);
+  $("#leave").onclick=()=>go("home");
+  $("#stay").onclick=()=>{m.remove();if(paused)return;if(locked)reveal();else run()};
+}
+function finish(){
+  stop();
+  const surv=G.mode==="surv", date=new Date().toLocaleDateString("ru-RU");
+  let title,line,mood,place=0,record=false,table="";
+  if(G.fix){page(`<h1>${G.right}/${G.done}</h1><div class="hero">${dv("big","happy")}</div><button class="primary" data-go="mistakes">Xatolar daftariga qaytish</button><button data-go="home">Bosh sahifa</button>`);return}
+  S.games++;
+  if(surv){today().surv++}
+  if(surv){
+    record=G.right>S.survBest; if(record)S.survBest=G.right;
+    if(G.right)S.surv=[...S.surv,{n:S.name,av:S.av,v:G.right,p:G.score,date}].sort((a,b)=>b.v-a.v||b.p-a.p).slice(0,10);
+    title=G.right+" ta to‘g‘ri javob";
+    mood=record?"wow":G.right>=8?"happy":"laugh";
+    line=record?"Yangi rekord?! Tan beraman!":G.right>=8?"Yomon emas, deyarli qo‘rqdim!":"Baribir meni yengolmading! 😂";
+  }else{
+    const all=[{n:S.name,av:S.av,score:G.score,me:1},...G.bots].sort((a,b)=>b.score-a.score||(b.me||0)-(a.me||0));
+    place=all.findIndex(p=>p.me)+1; if(place===1&&G.score>0){S.wins++;S.winRow++;addXP(50)}else S.winRow=0;
+    record=G.score>S.best;
+    if(G.score)S.battles=[...S.battles,{n:S.name,av:S.av,v:G.score,p:G.right+"/"+G.list.length,date}].sort((a,b)=>b.v-a.v).slice(0,10);
+    const win=place===1&&G.score>0;
+    title=win?"G‘alaba! 🎉":place+"-o‘rin";
+    mood=win?"wow":place===2?"happy":"laugh";
+    line=win?"Voy, hammasini yengding-a?!":place===2?"Ozgina qoldi. Yana urinasanmi?":"Botlar seni ortda qoldirdi! 😂";
+    table=`<div class="card">${all.map((p,i)=>`<div class="row"><span>${["🥇","🥈","🥉","4."][i]} ${p.av} ${esc(p.n)}</span><b>${p.score}</b></div>`).join("")}</div>`;
+  }
+  if(G.score>S.best)S.best=G.score;
+  checkTasks();checkAch();
+  const good=record||place===1&&G.score>0;
+  if(good){confetti();mood="party"}
+  page(`<h1>${title}</h1><div class="hero">${dv("big",mood)}</div>
+  <div class="card" style="text-align:center">${line}${record?"<br>🏅 Yangi rekord!":""}</div>
+  <div class="stats"><div><b>${G.score}</b>Ball</div><div><b>${G.right}/${G.done}</b>To‘g‘ri javob</div></div>${table}
+  <button class="primary" id="again">Yana o‘ynash</button><button data-go="home">Bosh sahifa</button>`,{"#again":surv?()=>{G={mode:"surv",used:new Set(),i:0,score:0,right:0,streak:0,done:0};question()}:startBattle});
+  want=good?"win":"lose"; sfx(good?"win":"lose"); count(app.querySelector(".stats b"),0,G.score);
+}
+
+function rating(tab="battle"){
+  const surv=tab==="surv", list=surv?S.surv:S.battles;
+  page(`${header("Reyting")}
+  <div class="grid2"><button class="tab ${surv?"":"sel"}" data-t="battle">Bellashuv</button><button class="tab ${surv?"sel":""}" data-t="surv">Survival</button></div>
+  <div class="card">${list.length?list.map((r,i)=>`<div class="row"><span>${i+1}. ${r.av} ${esc(r.n)} <small class="mute">${r.date} · ${surv?r.p+" ball":r.p+" to‘g‘ri"}</small></span><b>${r.v}${surv?" ta":""}</b></div>`).join(""):`<p class="mute">Hali natija yo‘q. O‘ynasang, eng yaxshi 10 ta natijang shu yerda turadi.</p>`}</div>
+  ${surv?`<p class="mute">Doppivoy marralari</p><div class="card">${[[5,"Qizib olgan"],[10,"Bilimdon"],[20,"Dono"],[30,"Doppivoyni yenggan"]].map(([n,t])=>`<div class="row"><span>${S.survBest>=n?"🏅":"🔒"} ${t}</span><b>${n} ta</b></div>`).join("")}</div>`:""}
+  <p class="mute">Reyting faqat shu qurilmadagi natijalarni ko‘rsatadi.</p>`,{".tab":b=>rating(b.dataset.t)});
+}
+function profile(){
+  page(`${header("Profil")}
+  <label class="mute" for="name">Ismingiz</label><input type="text" id="name" maxlength="16" value="${esc(S.name)}">
+  ${xpBar()}${tgLink()}<p class="mute">Avatar</p><div class="avs">${AVATARS.map(a=>`<button class="av ${S.av===a?"sel":""}">${a}</button>`).join("")}</div>
+  <div class="stats">${[[S.best,"Eng yuqori ball"],[S.games,"O‘yinlar"],[S.correct,"To‘g‘ri javoblar"],[S.answered?Math.round(S.correct/S.answered*100)+"%":"—","Aniqlik"],[S.wins,"G‘alabalar"],[S.survBest,"Survival rekordi"]].map(([v,t])=>`<div><b>${v}</b>${t}</div>`).join("")}</div><h2>Yutuqlar</h2>${achList()}`,
+  {".av":b=>{S.av=b.textContent;save();mark(".av",b)}});
+  $("#name").oninput=e=>{S.name=e.target.value.trim()||"Mehmon";save()};
+}
+function settings(){
+  page(`${header("Sozlamalar")}
+  <div class="card"><div class="row"><span>🎵 Fon musiqasi</span><button id="mus">${S.music?"Yoniq":"O‘chiq"}</button></div>
+  <label class="mute">Musiqa balandligi<input type="range" id="mv" min="0" max="1" step=".05" value="${S.mv}"></label>
+  <div class="row"><span>🔊 Ovoz effektlari</span><button id="snd">${S.sound?"Yoniq":"O‘chiq"}</button></div>
+  <label class="mute">Effektlar balandligi<input type="range" id="sv" min="0" max="1" step=".05" value="${S.sv}"></label>
+  <div class="row"><span>📳 Tebranish</span><button id="vib">${S.vib?"Yoniq":"O‘chiq"}</button></div></div>
+  <p class="mute">Bellashuvdagi savollar soni</p><div class="grid3">${[5,10,15].map(n=>`<button class="cnt ${S.count===n?"sel":""}">${n}</button>`).join("")}</div>
+  ${tgLink()}
+  <p class="mute">Zaxira nusxa</p><textarea id="data" aria-label="Zaxira matni"></textarea><div class="grid2"><button id="exp">Eksport</button><button id="imp">Import</button></div>
+  <button id="reset">Natijalarni o‘chirish</button>`,{
+    "#mus":b=>{S.music=!S.music;save();vols();b.textContent=S.music?"Yoniq":"O‘chiq"},
+    "#snd":b=>{S.sound=!S.sound;save();vols();b.textContent=S.sound?"Yoniq":"O‘chiq"},
+    "#vib":b=>{S.vib=!S.vib;save();b.textContent=S.vib?"Yoniq":"O‘chiq";buzz(60)},
+    ".cnt":b=>{S.count=+b.textContent;save();mark(".cnt",b)},
+    "#exp":()=>{const t=$("#data");t.value=JSON.stringify(S);t.select();try{navigator.clipboard.writeText(t.value).catch(()=>{})}catch(e){}toast("Matnni nusxalab, saqlab qo‘ying")},
+    "#imp":()=>importData($("#data").value),
+    "#reset":b=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent="Aniqmi? Yana bir marta bosing";b.style.background="var(--bad)";return}S=fresh();save();vols();settings()}});
+  $("#mv").oninput=e=>{S.mv=+e.target.value;save();vols()};
+  $("#sv").oninput=e=>{S.sv=+e.target.value;save();vols()};
+  $("#sv").onchange=()=>sfx("coin");
+}
+home();
+</script>
+<script>
+/* Tillar: uz (asl), en, ru */
+(()=>{
+const D=`Doppivoydan|Doppivoy|Doppivoy
+savollar|Quiz|Викторина
+O‘yinni boshlash|Start game|Начать игру
+Reyting|Ranking|Рейтинг
+Profil|Profile|Профиль
+Sozlamalar|Settings|Настройки
+Topshiriqlar|Tasks|Задания
+Yutuqlar|Achievements|Достижения
+Xatolarim|My mistakes|Мои ошибки
+Statistika|Statistics|Статистика
+Telegramda ochish|Open in Telegram|Открыть в Telegram
+Bellashuv|Battle|Битва
+Kategoriya|Category|Категория
+Aralash|Mixed|Всё подряд
+Umumiy bilimlar|General knowledge|Общие знания
+Tarix|History|История
+Tabiat va hayvonot|Nature and animals|Природа и животные
+Texnologiya|Technology|Технологии
+Geografiya|Geography|География
+Kino va multfilmlar|Movies and cartoons|Кино и мультфильмы
+Koinot|Space|Космос
+Sport|Sport|Спорт
+Bot raqiblar darajasi|Opponent level|Уровень соперников
+Oson|Easy|Легко
+O‘rta|Medium|Средне
+Qiyin|Hard|Сложно
+Boshladik!|Let’s go!|Поехали!
+Fon musiqasi|Music|Музыка
+Musiqa balandligi|Music volume|Громкость музыки
+Ovoz effektlari|Sound effects|Звуковые эффекты
+Effektlar balandligi|Effects volume|Громкость эффектов
+Tebranish|Vibration|Вибрация
+Yoniq|On|Вкл
+O‘chiq|Off|Выкл
+Bellashuvdagi savollar soni|Questions per battle|Вопросов в битве
+Zaxira nusxa|Backup|Резервная копия
+Eksport|Export|Экспорт
+Import|Import|Импорт
+Natijalarni o‘chirish|Delete results|Удалить результаты
+Aniqmi? Yana bir marta bosing|Sure? Tap again|Точно? Нажмите ещё раз
+Ismingiz|Your name|Ваше имя
+Avatar|Avatar|Аватар
+Eng yuqori ball|Best score|Лучший счёт
+O‘yinlar|Games|Игры
+To‘g‘ri javoblar|Correct answers|Верные ответы
+To‘g‘ri javob|Correct answers|Верные ответы
+Aniqlik|Accuracy|Точность
+G‘alabalar|Wins|Победы
+Survival rekordi|Survival record|Рекорд Survival
+Rekordingiz|Your record|Ваш рекорд
+Savollar bazasi|Questions|Вопросов в базе
+Tirik qolishga urinish|Try to survive|Попробовать выжить
++10 soniya|+10 seconds|+10 секунд
+Almashtirish|Swap|Заменить
+Chiqasanmi?|Leave?|Выйти?
+Davom etaman|Continue|Продолжить
+Chiqish|Exit|Выйти
+Yana o‘ynash|Play again|Играть снова
+Bosh sahifa|Home|Главная
+Ball|Score|Очки
+Keyingi savol|Next question|Следующий вопрос
+Natijani ko‘rish|See result|Посмотреть результат
+Vaqt tugadi|Time is up|Время вышло
+Noto‘g‘ri|Wrong|Неверно
+javob berdi|answered|ответил
+o‘ylayapti|thinking|думает`;
+const M={};D.split("\n").forEach(l=>{const[u,en,ru]=l.split("|");M[u]={en,ru}});
+const get=()=>{try{return localStorage.getItem("dv_lang")}catch(e){return null}};
+let L=get(); const first=!L; L=L||"uz";
+const src=new WeakMap();
+function tr(n){
+  let s=src.get(n);
+  if(!s||n.nodeValue!==s.out)s={uz:n.nodeValue};
+  const m=s.uz.match(/^([^\p{L}+]*)([\s\S]*?)(\s*)$/u),t=L!=="uz"&&M[m[2]];
+  s.out=t?m[1]+t[L]+m[3]:s.uz; src.set(n,s);
+  if(n.nodeValue!==s.out)n.nodeValue=s.out;
+}
+function all(){
+  const w=document.createTreeWalker(app,NodeFilter.SHOW_TEXT);let n;
+  while(n=w.nextNode())if(!n.parentElement.closest(".bubble,textarea,.tg b"))tr(n);
+  const data=app.querySelector("#data");
+  if(data&&!app.querySelector("#langs")){
+    const d=document.createElement("div");d.id="langs";d.className="grid3";
+    d.innerHTML=btns();data.previousElementSibling.before(d);bind(d);
+  }
+}
+const btns=()=>[["uz","🇺🇿 O‘zbek"],["en","🇬🇧 English"],["ru","🇷🇺 Русский"]].map(([k,v])=>`<button data-l="${k}" class="${L===k?"sel":""}">${v}</button>`).join("");
+function bind(el,done){el.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{
+  L=b.dataset.l;try{localStorage.setItem("dv_lang",L)}catch(e){}
+  document.documentElement.lang=L;
+  el.querySelectorAll("[data-l]").forEach(x=>x.classList.toggle("sel",x===b));
+  all();done&&done()})}
+new MutationObserver(all).observe(app,{childList:true,subtree:true,characterData:true});
+document.documentElement.lang=L;all();
+if(first){
+  const m=document.createElement("div");m.className="modal";
+  m.innerHTML=`<div class="card"><h2>Tilni tanlang<br>Choose language<br>Выберите язык</h2>${btns()}</div>`;
+  document.body.append(m);bind(m,()=>m.remove());
+}
+})();
+</script>
+
+
+</body></html>
