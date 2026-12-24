@@ -23,6 +23,7 @@ jobs:
           npx cap add android
       - name: Ilova belgisi
         run: |
+          sudo apt-get update && sudo apt-get install -y imagemagick
           grep -oP 'const LOGO="data:image/png;base64,\K[^"]+' index.html | base64 -d > logo.png
           res=android/app/src/main/res
           rm -rf $res/mipmap-anydpi-v26
